@@ -36,7 +36,8 @@ Es el endpoint interno que recibe la definición de un diagrama de acorde en JSO
 - Diagrama de cuerdas (type: "strings")
 Usado para guitarra, cuatro venezolano, bajo, ukulele o afinaciones personalizadas.
 
-´´´{
+```
+{
   "type": "strings",
   "title": "Bm",
   "tuning": ["E2", "A2", "D3", "G3", "B3", "E4"],
@@ -47,7 +48,8 @@ Usado para guitarra, cuatro venezolano, bajo, ukulele o afinaciones personalizad
   ],
   "baseFret": 1,
   "fretCount": 4
-}´´´
+}
+```
 
 - type: "strings"title: texto dibujado en el encabezado del PNG (por ejemplo, "Bm" o "D/F#").
 - tuning: arreglo de notas de grave a aguda (o en el orden visual configurado en index.php).
@@ -59,12 +61,14 @@ Usado para guitarra, cuatro venezolano, bajo, ukulele o afinaciones personalizad
 ##2. Diagrama de piano (type: "piano")
 Usado para posición fundamental e inversiones (inv1, inv2).
 
-´´´{
+```
+{
   "type": "piano",
   "title": "C/E",
   "octaves": 2,
   "keys": [4, 7, 12, 16, 19]
-}´´´
+}
+```
 
 - type: "piano"title: etiqueta superior del teclado.
 - octaves: octavas renderizadas (2 en index.php).
@@ -80,18 +84,22 @@ Usado para posición fundamental e inversiones (inv1, inv2).
 curl (prueba directa desde consola)
 
 ##Bash:
-´´´curl -sS -X POST http://localhost/chords/render.php \
+```
+curl -sS -X POST http://localhost/chords/render.php \
   -H "Content-Type: application/json" \
   -d '{"type":"piano","title":"D#","octaves":2,"keys":[3,7,10,15,19]}' \
-  --output ds_p.png´´´
+  --output ds_p.png
+```
 
 ##fetch (desde el navegador) JavaScrip:
-´´´tconst res = await fetch('render.php', {
+```
+tconst res = await fetch('render.php', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ type: 'piano', title: 'A', octaves: 2, keys: [9, 13, 16, 21] })
 });
-const blob = await res.blob();´´´
+const blob = await res.blob();
+```
 
 ##Notas operativas y de mantenimiento
 - Permisos y rutas: cache/ debe existir y tener permisos de escritura para el usuario de Apache/PHP; DejaVuSans.ttf debe ser legible en la ruta esperada por GD.
