@@ -58,7 +58,7 @@ Usado para guitarra, cuatro venezolano, bajo, ukulele o afinaciones personalizad
 - barres: cejillas (fret, fromString, toString, finger).
 - baseFret / fretCount: traste inicial y cantidad de trastes visibles (4 en la vista estándar).
 
-##2. Diagrama de piano (type: "piano")
+## Diagrama de piano (type: "piano")
 Usado para posición fundamental e inversiones (inv1, inv2).
 
 ```
@@ -74,16 +74,16 @@ Usado para posición fundamental e inversiones (inv1, inv2).
 - octaves: octavas renderizadas (2 en index.php).
 - keys: índices de teclas activas dentro del rango de octavas (0 a octaves * 12 - 1).
 
-##Caché, colores y reutilización interna
+## Caché, colores y reutilización interna
 - Clave de caché: en tu flujo se calcula un hash a partir de la versión de caché y el payload JSON serializado, guardando el PNG en cache/<hash>.png.
 - Invalidación tras editar colores: si cambias el color de las teclas en renderPiano() (RGB/HEX), incrementa la versión de caché o ejecuta clear_cache.php para no servir PNGs viejos.
 - Modo de pruebas sin pisar caché: si añadiste el interruptor por query/flag (nocache / color), evita escribir o leer cache/ durante las pruebas de tonalidad.
 - Reutilización desde zip.php: zip.php lee los archivos ya cacheados o invoca las funciones de renderizado (renderStrings / renderPiano) para completar los faltantes antes de cerrar el ZIP.
 
-##Ejemplos rápidos de invocación
+## Ejemplos rápidos de invocación
 curl (prueba directa desde consola)
 
-##Bash:
+## Bash:
 ```
 curl -sS -X POST http://localhost/chords/render.php \
   -H "Content-Type: application/json" \
@@ -91,7 +91,7 @@ curl -sS -X POST http://localhost/chords/render.php \
   --output ds_p.png
 ```
 
-##fetch (desde el navegador) JavaScrip:
+## fetch (desde el navegador) JavaScrip:
 ```
 tconst res = await fetch('render.php', {
   method: 'POST',
@@ -101,7 +101,7 @@ tconst res = await fetch('render.php', {
 const blob = await res.blob();
 ```
 
-##Notas operativas y de mantenimiento
+## Notas operativas y de mantenimiento
 - Permisos y rutas: cache/ debe existir y tener permisos de escritura para el usuario de Apache/PHP; DejaVuSans.ttf debe ser legible en la ruta esperada por GD.
 - Sin acoplamiento al nombre de salida: render.php no decide el nombre final bm_g.png o ds_p.png; ese mapeo ocurre en el cliente (buildChordFilename) y al empaquetar en zip.php.
 - Pendiente de verificar en tu copia local: como no pegué el render.php íntegro en este chat, confirma los nombres exactos de las claves de color/versión y si tu zip.php ya importa las funciones desde una librería compartida en vez de recortar render.php
